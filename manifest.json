@@ -1,11 +1,25 @@
 {
   "name": "Online Earning Finder",
   "short_name": "Earning Finder",
-  "description": "Find online earning websites",
+  "description": "Find trusted online earning opportunities",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f1f5f9",
   "theme_color": "#123456",
-  "orientation": "portrait"
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
 }
