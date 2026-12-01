@@ -3,158 +3,135 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Online Earning Finder</title>
-<link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#123456">
-
+<meta name="description" content="Online earning websites, eligibility, work details and payment information.">
+<link rel="manifest" href="./manifest.json">
+<title>Online Earning Finder</title>
 <style>
-body {
-  font-family: Arial;
-  background: #f1f5f9;
-  margin: 0;
-  padding: 15px;
-}
-h1 {
-  text-align: center;
-  color: #123456;
-}
-.box, .site {
-  background: white;
-  padding: 15px;
-  margin: 12px 0;
-  border-radius: 10px;
-  box-shadow: 0 2px 6px #0001;
-}
-input {
-  width: 100%;
-  padding: 12px;
-  margin: 7px 0;
-  box-sizing: border-box;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-}
-button {
-  padding: 11px 14px;
-  margin: 5px 2px;
-  background: #123456;
-  color: white;
-  border: none;
-  border-radius: 6px;
-}
-.site h3 { margin-top: 0; }
-a { color: #0759a5; }
-.small { font-size: 13px; color: #555; }
+:root{--blue:#123456;--light:#f1f5f9;--green:#087443;--red:#b42318}
+*{box-sizing:border-box}
+body{margin:0;padding:14px;background:var(--light);font-family:Arial,sans-serif;color:#17212b;line-height:1.5}
+header{text-align:center;padding:10px 0}
+h1{color:var(--blue);font-size:27px;margin:5px}
+.sub{margin:4px;color:#526171}
+.box,.site{background:#fff;padding:15px;margin:12px 0;border-radius:12px;box-shadow:0 2px 8px #0000000c}
+h2{font-size:20px;margin:0 0 10px;color:var(--blue)}
+input,textarea,select{display:block;width:100%;padding:12px;margin:8px 0;border:1px solid #cbd5e1;border-radius:8px;font:inherit;background:#fff}
+textarea{min-height:75px;resize:vertical}
+button,.btn{display:inline-block;border:0;border-radius:8px;padding:10px 13px;margin:4px 3px 4px 0;background:var(--blue);color:white;font:inherit;text-decoration:none;cursor:pointer}
+button.secondary{background:#475569}
+button.danger{background:var(--red)}
+button:disabled{opacity:.55}
+.site h3{margin:0 0 6px;color:#123456}
+.small{font-size:13px;color:#5b6570}
+.status{padding:9px;border-radius:8px;background:#eef4fa;overflow-wrap:anywhere}
+.tag{display:inline-block;padding:3px 8px;margin:3px;background:#e8f0f8;border-radius:20px;font-size:13px}
+.field{margin:9px 0;padding-bottom:8px;border-bottom:1px solid #edf0f3}
+.field b{display:block;color:#34495e}
+#categories{display:flex;flex-wrap:wrap;gap:3px}
+#categories button{font-size:13px}
+#websiteList{margin-top:8px}
+a{color:#0759a5;overflow-wrap:anywhere}
+.hidden{display:none!important}
+.notice{background:#fff8e6;border-left:4px solid #e0a000;padding:10px;border-radius:6px}
+footer{text-align:center;padding:18px 5px;color:#667085;font-size:13px}
 </style>
 </head>
-
 <body>
+<header>
+  <h1>🌐 Online Earning Finder</h1>
+  <p class="sub">Online earning websites ki jankari ek jagah</p>
+</header>
 
-<h1>🌐 Online Earning Finder</h1>
-<p style="text-align:center">Online earning websites ki jankari ek jagah</p>
+<section class="box">
+  <h2>👤 User Account</h2>
+  <input type="email" id="userEmail" autocomplete="username" placeholder="Apna email likhein">
+  <input type="password" id="userPassword" autocomplete="current-password" placeholder="Password (kam se kam 6 characters)">
+  <button id="signupBtn">Create Account</button>
+  <button id="loginBtn">Login</button>
+  <button id="googleBtn">Google Login</button>
+  <button id="logoutBtn" class="secondary">Logout</button>
+  <p id="authMessage" class="status" aria-live="polite">Login nahi kiya gaya hai.</p>
+  <p id="userStatus" class="small"></p>
+</section>
 
-<div class="box">
-<h2>👤 User Account</h2>
+<section class="box">
+  <h2>🔎 Website Search</h2>
+  <input id="search" type="search" placeholder="Website, category ya kaam search karein...">
+</section>
 
-<input type="email" id="userEmail" placeholder="Apna Gmail likhein">
-<input type="password" id="userPassword" placeholder="Password likhein">
+<section class="box">
+  <h2>📂 Categories</h2>
+  <div id="categories"></div>
+</section>
 
-<button id="signupBtn">Create Account</button>
-<button id="loginBtn">Login</button>
-<button id="googleBtn">Google Login</button>
-<button id="logoutBtn">Logout</button>
+<main id="websiteList"><p class="box">Websites load ho rahi hain...</p></main>
 
-<p id="authMessage">Login nahi kiya gaya hai.</p>
-<p id="userStatus"></p>
-</div>
+<section class="box hidden" id="details">
+  <h2>Website ki poori jankari</h2>
+  <div id="detailsContent"></div>
+  <button class="secondary" id="closeDetails">Band karein</button>
+</section>
 
-<div class="box">
-<h2>🔎 Search</h2>
-<input id="search" placeholder="Website search karein..." oninput="showWebsites()">
-</div>
+<section class="box">
+  <h2>📚 Online Earning Seekhein</h2>
+  <ul>
+    <li>Har platform par kaam aur eligibility alag hoti hai.</li>
+    <li>Kuch kaam ke liye English, computer ya kisi khaas skill ki zarurat hoti hai.</li>
+    <li>Kaam milna aur payment hona guaranteed nahi hai.</li>
+    <li>Registration fee, security deposit ya job dilane ke naam par paise maangne walon se saavdhan rahein.</li>
+    <li>Payment aur withdrawal rules hamesha official website par check karein.</li>
+  </ul>
+  <p class="small">Yeh information general guidance hai, income ki guarantee ya financial advice nahi.</p>
+</section>
 
-<div class="box">
-<h2>📂 Categories</h2>
-<div id="categories"></div>
-</div>
+<section class="box hidden" id="adminPanel">
+  <h2>🔐 Admin Panel</h2>
+  <p class="status">Admin access active hai. Yahan se website add ya update kar sakte hain.</p>
+  <form id="websiteForm">
+    <input id="editId" type="hidden">
+    <label>Website ka naam<input id="newName" required maxlength="100" placeholder="Jaise: Toloka"></label>
+    <label>Category<input id="newCategory" required maxlength="60" placeholder="Jaise: Micro Tasks"></label>
+    <label>Official website URL<input id="newUrl" type="url" required placeholder="https://example.com"></label>
+    <label>Website par kya kaam hota hai<textarea id="newWork" placeholder="Kaam ka chhota description"></textarea></label>
+    <label>Kaam shuru kaise karein<textarea id="newSteps" placeholder="1. Official site par account banayein..."></textarea></label>
+    <label>India mein availability<textarea id="newIndia" placeholder="India availability ki verified jankari ya 'Pushti karein'"></textarea></label>
+    <label>Kaun si skills chahiye<textarea id="newSkills" placeholder="Zaroori skills"></textarea></label>
+    <label>Payment method<textarea id="newPaymentMethod" placeholder="Jaise bank, PayPal, Payoneer — official site par verify karein"></textarea></label>
+    <label>Payment ki jankari<textarea id="newPayment" placeholder="Payment kab/kaise hoti hai"></textarea></label>
+    <label>Minimum withdrawal<textarea id="newMinimum" placeholder="Minimum payout ya 'Official site par check karein'"></textarea></label>
+    <label>Extra note / official source<textarea id="newNote" placeholder="Koi zaroori shart ya official help page"></textarea></label>
+    <button type="submit" id="saveBtn">Add Website</button>
+    <button type="button" class="secondary hidden" id="cancelEditBtn">Cancel Edit</button>
+  </form>
+  <p id="adminMessage" class="status" aria-live="polite"></p>
+  <p class="small">Nayi ya badli hui jankari ko official website se verify karke hi publish karein.</p>
+</section>
 
-<div id="websiteList">
-<p>Websites load ho rahi hain...</p>
-</div>
+<section class="box">
+  <h2>Database Status</h2>
+  <p id="databaseStatus" class="status">Connecting...</p>
+</section>
 
-<div class="box" id="details" style="display:none">
-<h2>Website Details</h2>
-<div id="detailsContent"></div>
-</div>
-
-<div class="box">
-<h2>📚 Online Earning Seekhein</h2>
-<ul>
-<li>Freelancing se online projects mil sakte hain.</li>
-<li>AI Tasks mein data aur language ka kaam hota hai.</li>
-<li>Surveys se rewards mil sakte hain.</li>
-<li>Teaching se online tuition de sakte hain.</li>
-<li>Har website ki eligibility aur payment rules alag hain.</li>
-</ul>
-<p class="small">Earning ki guarantee nahi hoti. Kisi ko registration ke naam par bina jaanch paise na dein.</p>
-</div>
-
-<div class="box" id="adminPanel" style="display:none">
-<h2>🔐 Admin Panel</h2>
-<p>Admin access active hai.</p>
-
-<input id="newName" placeholder="Website ka naam">
-<input id="newCategory" placeholder="Category">
-<input id="newUrl" placeholder="Official Website URL">
-<input id="newWork" placeholder="Website par kya kaam hota hai">
-<input id="newSkills" placeholder="Kaun si skills chahiye">
-<input id="newPayment" placeholder="Payment ki jankari">
-
-<button onclick="addWebsite()">Add Website</button>
-
-<p id="adminMessage"></p>
-</div>
-
-<div class="box">
-<h3>Database Status</h3>
-<p id="databaseStatus">Connecting...</p>
-</div>
+<footer>Online Earning Finder • Har platform ke niyam badal sakte hain. Official source zaroor check karein.</footer>
 
 <script>
 if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("./service-worker.js")
-    .catch(error => console.log(error));
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js").catch(err => console.log("Service worker:", err));
+  });
 }
 </script>
 
 <script type="module">
-
-import { initializeApp } from
-"https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import {
-  getAuth,
-  createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
-  GoogleAuthProvider,
-  signInWithPopup,
-  signOut,
-  onAuthStateChanged
-} from
-"https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-
+  getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
+  GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import {
-  getFirestore,
-  collection,
-  onSnapshot,
-  addDoc,
-  updateDoc,
-  deleteDoc,
-  doc,
-  getDocs,
-  writeBatch
-} from
-"https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-
+  getFirestore, collection, onSnapshot, addDoc, updateDoc, deleteDoc, doc
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyAkwzanu0FTBUOEEU8WgNmDbsM1pAXkn6g",
@@ -167,456 +144,244 @@ const firebaseConfig = {
 };
 
 const ADMIN_UID = "mxpK5sazsKYLMWeVAoefN5EEK792";
-
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
-
 const websitesRef = collection(db, "earningWebsites");
 
 let websites = [];
-let selectedCategory = "All";
 let currentUser = null;
 let isAdmin = false;
-let seeded = false;
+let selectedCategory = "All";
 
+const $ = id => document.getElementById(id);
+const safe = value => String(value ?? "").replace(/[&<>"']/g, ch => ({
+  "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#039;"
+})[ch]);
 
-const defaultWebsites = [
-{
-name:"Upwork",
-category:"Freelancing",
-url:"https://www.upwork.com",
-work:"Clients ke liye online projects karna.",
-skills:"Writing, designing, programming, marketing",
-payment:"Project ya hourly payment"
-},
-{
-name:"Fiverr",
-category:"Freelancing",
-url:"https://www.fiverr.com",
-work:"Apni service online bechna.",
-skills:"Graphic design, video editing, writing",
-payment:"Completed orders ke hisaab se"
-},
-{
-name:"Freelancer",
-category:"Freelancing",
-url:"https://www.freelancer.com",
-work:"Projects par bid karke kaam lena.",
-skills:"Writing, data entry, design",
-payment:"Project ke hisaab se"
-},
-{
-name:"Outlier",
-category:"AI Tasks",
-url:"https://outlier.ai",
-work:"AI models ko improve karne ke tasks.",
-skills:"English aur subject knowledge",
-payment:"Eligible tasks ke hisaab se"
-},
-{
-name:"OneForma",
-category:"AI Tasks",
-url:"https://www.oneforma.com",
-work:"Data collection aur AI projects.",
-skills:"Language aur speaking",
-payment:"Project rules ke hisaab se"
-},
-{
-name:"Clickworker",
-category:"Micro Tasks",
-url:"https://www.clickworker.com",
-work:"Chhote online tasks complete karna.",
-skills:"Basic internet knowledge",
-payment:"Available tasks ke hisaab se"
-},
-{
-name:"YouTube",
-category:"Content Creation",
-url:"https://www.youtube.com",
-work:"Videos aur Shorts banana.",
-skills:"Video editing aur content creation",
-payment:"Monetization eligibility ke baad"
-},
-{
-name:"LinkedIn",
-category:"Jobs",
-url:"https://www.linkedin.com",
-work:"Jobs search karna.",
-skills:"Job-related skills",
-payment:"Employer ke hisaab se salary"
-},
-{
-name:"Indeed",
-category:"Jobs",
-url:"https://in.indeed.com",
-work:"Online job search karna.",
-skills:"Job ke hisaab se",
-payment:"Employer ke hisaab se salary"
-},
-{
-name:"GoTranscript",
-category:"Transcription",
-url:"https://gotranscript.com",
-work:"Audio ko text mein likhna.",
-skills:"Listening aur typing",
-payment:"Accepted work ke hisaab se"
-},
-{
-name:"Scribie",
-category:"Transcription",
-url:"https://scribie.com",
-work:"Audio transcription.",
-skills:"English listening aur typing",
-payment:"Available work ke hisaab se"
-},
-{
-name:"YouGov",
-category:"Surveys",
-url:"https://yougov.com",
-work:"Online surveys mein participate karna.",
-skills:"Reading aur answers dena",
-payment:"Country ke rules ke hisaab se"
-},
-{
-name:"Preply",
-category:"Teaching",
-url:"https://preply.com",
-work:"Students ko online padhana.",
-skills:"Teaching aur subject knowledge",
-payment:"Lessons ke hisaab se"
-},
-{
-name:"Superprof",
-category:"Teaching",
-url:"https://www.superprof.co.in",
-work:"Online ya offline tuition dena.",
-skills:"Subject knowledge",
-payment:"Teaching arrangement ke hisaab se"
-}
-];
-
-
-function safe(value) {
-  return String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#039;"
-  })[c]);
-}
-
-
+function setAuthMessage(text) { $("authMessage").textContent = text; }
+function setAdminMessage(text) { $("adminMessage").textContent = text; }
 function validUrl(value) {
   try {
-    const u = new URL(value);
-    return u.protocol === "https:" || u.protocol === "http:";
-  } catch {
-    return false;
-  }
+    const parsed = new URL(value);
+    return parsed.protocol === "https:" || parsed.protocol === "http:";
+  } catch { return false; }
+}
+function valueOrCheck(value) {
+  return value && String(value).trim() ? value : "Iski jankari abhi verify nahi hui hai. Official website par check karein.";
+}
+function field(label, value) {
+  return `<div class="field"><b>${safe(label)}</b><span>${safe(valueOrCheck(value))}</span></div>`;
 }
 
-
-function message(text) {
-  document.getElementById("authMessage").innerText = text;
-}
-
-
-// CREATE ACCOUNT
-document.getElementById("signupBtn").onclick = async () => {
-  const email = document.getElementById("userEmail").value.trim();
-  const password = document.getElementById("userPassword").value;
-
+$("signupBtn").addEventListener("click", async () => {
+  const email = $("userEmail").value.trim();
+  const password = $("userPassword").value;
   if (!email || password.length < 6) {
-    message("Email bharein aur password kam se kam 6 characters ka rakhein.");
+    setAuthMessage("Email bharein aur password kam se kam 6 characters ka rakhein.");
     return;
   }
-
   try {
     await createUserWithEmailAndPassword(auth, email, password);
-    message("Account successfully created!");
-  } catch (e) {
-    message("Error: " + e.message);
-  }
-};
+    setAuthMessage("Account successfully created!");
+  } catch (error) { setAuthMessage("Error: " + error.message); }
+});
 
-
-// EMAIL LOGIN
-document.getElementById("loginBtn").onclick = async () => {
-  const email = document.getElementById("userEmail").value.trim();
-  const password = document.getElementById("userPassword").value;
-
+$("loginBtn").addEventListener("click", async () => {
+  const email = $("userEmail").value.trim();
+  const password = $("userPassword").value;
+  if (!email || !password) { setAuthMessage("Email aur password bharein."); return; }
   try {
     await signInWithEmailAndPassword(auth, email, password);
-    message("Login successful!");
-  } catch (e) {
-    message("Error: " + e.message);
-  }
-};
+    setAuthMessage("Login successful!");
+  } catch (error) { setAuthMessage("Login error: " + error.message); }
+});
 
-
-// GOOGLE LOGIN
-document.getElementById("googleBtn").onclick = async () => {
+$("googleBtn").addEventListener("click", async () => {
   try {
-    const provider = new GoogleAuthProvider();
-    await signInWithPopup(auth, provider);
-    message("Google Login successful!");
-  } catch (e) {
-    message("Google Login Error: " + e.message);
-  }
-};
+    await signInWithPopup(auth, new GoogleAuthProvider());
+    setAuthMessage("Google Login successful!");
+  } catch (error) { setAuthMessage("Google Login Error: " + error.message); }
+});
 
+$("logoutBtn").addEventListener("click", async () => {
+  try { await signOut(auth); setAuthMessage("Logout successful!"); }
+  catch (error) { setAuthMessage("Logout error: " + error.message); }
+});
 
-// LOGOUT
-document.getElementById("logoutBtn").onclick = async () => {
-  try {
-    await signOut(auth);
-    message("Logout successful!");
-  } catch (e) {
-    message(e.message);
-  }
-};
-
-
-// ADMIN CHECK
-onAuthStateChanged(auth, async user => {
+onAuthStateChanged(auth, user => {
   currentUser = user;
   isAdmin = !!user && user.uid === ADMIN_UID;
-
-  document.getElementById("userStatus").innerText =
-    user ? "Login: " + user.email : "Abhi login nahi hai.";
-
-  document.getElementById("adminPanel").style.display =
-    isAdmin ? "block" : "none";
-
-  document.getElementById("databaseStatus").innerText =
-    user ? "Login connected. Database loading..." : "Database public list loading...";
-
-  if (isAdmin) {
-    await seedDefaultsIfEmpty();
-  }
+  $("userStatus").textContent = user ? "Logged in: " + user.email : "Abhi login nahi hai.";
+  $("adminPanel").classList.toggle("hidden", !isAdmin);
+  if (user && !isAdmin) setAuthMessage("Login successful! Aap normal user ke roop mein logged in hain.");
+  if (isAdmin) setAuthMessage("Login successful! Admin access active hai.");
+  renderWebsites();
 });
 
-
-// FIRST TIME DEFAULT WEBSITES ADD
-async function seedDefaultsIfEmpty() {
-  if (seeded) return;
-
-  try {
-    const snapshot = await getDocs(websitesRef);
-
-    if (snapshot.empty) {
-      const batch = writeBatch(db);
-
-      defaultWebsites.forEach((website, index) => {
-        const id = "default_" + (index + 1);
-        batch.set(doc(db, "earningWebsites", id), website);
-      });
-
-      await batch.commit();
-    }
-
-    seeded = true;
-  } catch (e) {
-    document.getElementById("databaseStatus").innerText =
-      "Database error: " + e.message;
-  }
-}
-
-
-// REAL-TIME DATABASE LIST
 onSnapshot(websitesRef, snapshot => {
-  websites = snapshot.docs.map(item => ({
-    id: item.id,
-    ...item.data()
-  }));
-
-  document.getElementById("databaseStatus").innerText =
-    "Database connected. Total websites: " + websites.length;
-
-  showCategories();
-  showWebsites();
-
+  websites = snapshot.docs.map(item => ({ id: item.id, ...item.data() }));
+  websites.sort((a,b) => String(a.name || "").localeCompare(String(b.name || "")));
+  $("databaseStatus").textContent = "Database connected. Total websites: " + websites.length;
+  renderCategories();
+  renderWebsites();
 }, error => {
-  document.getElementById("databaseStatus").innerText =
-    "Database error: " + error.message;
+  $("databaseStatus").textContent = "Database error: " + error.message;
 });
 
+function renderCategories() {
+  const categories = ["All", ...new Set(websites.map(w => w.category).filter(Boolean))];
+  $("categories").innerHTML = categories.map(category =>
+    `<button type="button" class="${selectedCategory === category ? "" : "secondary"}" data-category="${safe(category)}">${safe(category)}</button>`
+  ).join("");
+}
+$("categories").addEventListener("click", event => {
+  const button = event.target.closest("button[data-category]");
+  if (!button) return;
+  selectedCategory = button.dataset.category;
+  renderCategories();
+  renderWebsites();
+});
+$("search").addEventListener("input", renderWebsites);
 
-// CATEGORIES
-function showCategories() {
-  const categories = ["All", ...new Set(websites.map(w => w.category))];
-
-  document.getElementById("categories").innerHTML =
-    categories.map(c =>
-      `<button onclick="filterCategory('${safe(c)}')">${safe(c)}</button>`
-    ).join("");
+function renderWebsites() {
+  if (!$("websiteList")) return;
+  const term = $("search").value.trim().toLowerCase();
+  const filtered = websites.filter(w => {
+    const searchable = [w.name,w.category,w.work,w.skills,w.indiaAvailability,w.paymentMethod].join(" ").toLowerCase();
+    return searchable.includes(term) && (selectedCategory === "All" || w.category === selectedCategory);
+  });
+  if (!filtered.length) {
+    $("websiteList").innerHTML = '<div class="box">Koi website nahi mili.</div>';
+    return;
+  }
+  $("websiteList").innerHTML = filtered.map(w => `
+    <article class="site">
+      <h3>${safe(w.name || "Unnamed website")}</h3>
+      <span class="tag">${safe(w.category || "Other")}</span>
+      <p>${safe(w.work || "Kaam ki jankari official website par dekhein.")}</p>
+      <button type="button" data-action="details" data-id="${safe(w.id)}">Details dekhein</button>
+      <a class="btn" href="${validUrl(w.url) ? safe(w.url) : "#"}" ${validUrl(w.url) ? 'target="_blank" rel="noopener noreferrer"' : ""}>Official Website</a>
+      ${isAdmin ? `<button type="button" class="secondary" data-action="edit" data-id="${safe(w.id)}">Edit</button><button type="button" class="danger" data-action="delete" data-id="${safe(w.id)}">Delete</button>` : ""}
+    </article>
+  `).join("");
 }
 
-window.filterCategory = function(category) {
-  selectedCategory = category;
-  showWebsites();
-};
+$("websiteList").addEventListener("click", event => {
+  const button = event.target.closest("button[data-action]");
+  if (!button) return;
+  const id = button.dataset.id;
+  if (button.dataset.action === "details") showDetails(id);
+  if (button.dataset.action === "edit") startEdit(id);
+  if (button.dataset.action === "delete") removeWebsite(id);
+});
 
-
-// SHOW WEBSITE LIST
-window.showWebsites = function() {
-  const search = document.getElementById("search").value.toLowerCase();
-
-  const filtered = websites.filter(w => {
-    const text = [
-      w.name, w.category, w.work, w.skills
-    ].join(" ").toLowerCase();
-
-    return text.includes(search) &&
-      (selectedCategory === "All" || w.category === selectedCategory);
-  });
-
-  const list = document.getElementById("websiteList");
-
-  if (!filtered.length) {
-    list.innerHTML = "<div class='box'>Abhi koi website nahi mili.</div>";
-    return;
-  }
-
-  list.innerHTML = filtered.map(w => `
-    <div class="site">
-      <h3>${safe(w.name)}</h3>
-      <p><b>Category:</b> ${safe(w.category)}</p>
-      <p>${safe(w.work)}</p>
-      <button onclick="showDetails('${safe(w.id)}')">Details</button>
-      <a href="${safe(w.url)}" target="_blank" rel="noopener noreferrer">
-        <button>Official Website</button>
-      </a>
-      ${isAdmin ? `
-        <button onclick="editWebsite('${safe(w.id)}')">Edit</button>
-        <button onclick="deleteWebsite('${safe(w.id)}')">Delete</button>
-      ` : ""}
-    </div>
-  `).join("");
-};
-
-
-// DETAILS
-window.showDetails = function(id) {
+function showDetails(id) {
   const w = websites.find(item => item.id === id);
   if (!w) return;
+  $("detailsContent").innerHTML =
+    `<h3>${safe(w.name)}</h3>` +
+    field("Category", w.category) +
+    field("Kaam kya hai?", w.work) +
+    field("Kaam shuru kaise karein?", w.howToStart) +
+    field("India mein availability", w.indiaAvailability) +
+    field("Skills", w.skills) +
+    field("Payment method", w.paymentMethod) +
+    field("Payment ki jankari", w.payment) +
+    field("Minimum withdrawal", w.minimumWithdrawal) +
+    field("Extra note / source", w.note) +
+    `<p><a href="${validUrl(w.url) ? safe(w.url) : "#"}" ${validUrl(w.url) ? 'target="_blank" rel="noopener noreferrer"' : ""}>Official website kholein</a></p>`;
+  $("details").classList.remove("hidden");
+  $("details").scrollIntoView({behavior:"smooth"});
+}
+$("closeDetails").addEventListener("click", () => $("details").classList.add("hidden"));
 
-  document.getElementById("details").style.display = "block";
+function resetForm() {
+  $("websiteForm").reset();
+  $("editId").value = "";
+  $("saveBtn").textContent = "Add Website";
+  $("cancelEditBtn").classList.add("hidden");
+}
+$("cancelEditBtn").addEventListener("click", resetForm);
 
-  document.getElementById("detailsContent").innerHTML = `
-    <h3>${safe(w.name)}</h3>
-    <p><b>Category:</b> ${safe(w.category)}</p>
-    <p><b>Work:</b> ${safe(w.work)}</p>
-    <p><b>Skills:</b> ${safe(w.skills)}</p>
-    <p><b>Payment:</b> ${safe(w.payment)}</p>
-    <p><a href="${safe(w.url)}" target="_blank" rel="noopener noreferrer">Official Website</a></p>
-  `;
+function startEdit(id) {
+  if (!isAdmin) return;
+  const w = websites.find(item => item.id === id);
+  if (!w) return;
+  $("editId").value = id;
+  $("newName").value = w.name || "";
+  $("newCategory").value = w.category || "";
+  $("newUrl").value = w.url || "";
+  $("newWork").value = w.work || "";
+  $("newSteps").value = w.howToStart || "";
+  $("newIndia").value = w.indiaAvailability || "";
+  $("newSkills").value = w.skills || "";
+  $("newPaymentMethod").value = w.paymentMethod || "";
+  $("newPayment").value = w.payment || "";
+  $("newMinimum").value = w.minimumWithdrawal || "";
+  $("newNote").value = w.note || "";
+  $("saveBtn").textContent = "Update Website";
+  $("cancelEditBtn").classList.remove("hidden");
+  $("adminPanel").scrollIntoView({behavior:"smooth"});
+}
 
-  document.getElementById("details").scrollIntoView();
-};
-
-
-// ADD WEBSITE
-window.addWebsite = async function() {
-  if (!isAdmin || !currentUser) {
-    alert("Admin permission required.");
+$("websiteForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  if (!isAdmin || !currentUser || currentUser.uid !== ADMIN_UID) {
+    setAdminMessage("Admin permission required.");
     return;
   }
-
   const website = {
-    name: document.getElementById("newName").value.trim(),
-    category: document.getElementById("newCategory").value.trim(),
-    url: document.getElementById("newUrl").value.trim(),
-    work: document.getElementById("newWork").value.trim(),
-    skills: document.getElementById("newSkills").value.trim(),
-    payment: document.getElementById("newPayment").value.trim()
+    name: $("newName").value.trim(),
+    category: $("newCategory").value.trim(),
+    url: $("newUrl").value.trim(),
+    work: $("newWork").value.trim(),
+    howToStart: $("newSteps").value.trim(),
+    indiaAvailability: $("newIndia").value.trim(),
+    skills: $("newSkills").value.trim(),
+    paymentMethod: $("newPaymentMethod").value.trim(),
+    payment: $("newPayment").value.trim(),
+    minimumWithdrawal: $("newMinimum").value.trim(),
+    note: $("newNote").value.trim(),
+    updatedAt: new Date().toISOString()
   };
-
   if (!website.name || !website.category || !validUrl(website.url)) {
-    alert("Naam, Category aur sahi website URL bharein.");
+    setAdminMessage("Naam, category aur valid https:// website URL zaroor bharein.");
     return;
   }
-
+  $("saveBtn").disabled = true;
   try {
-    await addDoc(websitesRef, website);
-
-    document.getElementById("adminMessage").innerText =
-      "Website successfully added!";
-
-    ["newName","newCategory","newUrl","newWork","newSkills","newPayment"]
-      .forEach(id => document.getElementById(id).value = "");
-
-  } catch (e) {
-    document.getElementById("adminMessage").innerText =
-      "Error: " + e.message;
+    const id = $("editId").value;
+    if (id) {
+      await updateDoc(doc(db, "earningWebsites", id), website);
+      setAdminMessage("Website successfully update ho gayi.");
+    } else {
+      website.createdAt = new Date().toISOString();
+      await addDoc(websitesRef, website);
+      setAdminMessage("Website successfully add ho gayi.");
+    }
+    resetForm();
+  } catch (error) {
+    setAdminMessage("Save error: " + error.message);
+  } finally {
+    $("saveBtn").disabled = false;
   }
-};
+});
 
-
-// EDIT WEBSITE
-window.editWebsite = async function(id) {
-  if (!isAdmin) return;
-
+async function removeWebsite(id) {
+  if (!isAdmin || !currentUser || currentUser.uid !== ADMIN_UID) {
+    alert("Admin permission required."); return;
+  }
   const w = websites.find(item => item.id === id);
-  if (!w) return;
-
-  const name = prompt("Website ka naam:", w.name);
-  if (name === null) return;
-
-  const category = prompt("Category:", w.category);
-  if (category === null) return;
-
-  const url = prompt("Website URL:", w.url);
-  if (url === null) return;
-
-  const work = prompt("Kaam:", w.work);
-  if (work === null) return;
-
-  const skills = prompt("Skills:", w.skills);
-  if (skills === null) return;
-
-  const payment = prompt("Payment:", w.payment);
-  if (payment === null) return;
-
-  if (!name.trim() || !category.trim() || !validUrl(url.trim())) {
-    alert("Naam, Category aur sahi URL zaroori hain.");
-    return;
-  }
-
-  try {
-    await updateDoc(doc(db, "earningWebsites", id), {
-      name: name.trim(),
-      category: category.trim(),
-      url: url.trim(),
-      work: work.trim(),
-      skills: skills.trim(),
-      payment: payment.trim()
-    });
-
-    alert("Website updated!");
-  } catch (e) {
-    alert("Error: " + e.message);
-  }
-};
-
-
-// DELETE WEBSITE
-window.deleteWebsite = async function(id) {
-  if (!isAdmin) return;
-
-  if (!confirm("Kya aap is website ko delete karna chahte hain?")) return;
-
+  if (!w || !confirm(`Kya "${w.name}" ko permanently delete karna hai?`)) return;
   try {
     await deleteDoc(doc(db, "earningWebsites", id));
-    alert("Website deleted!");
-  } catch (e) {
-    alert("Error: " + e.message);
+    setAdminMessage("Website delete ho gayi.");
+    if (!$("details").classList.contains("hidden")) $("details").classList.add("hidden");
+  } catch (error) {
+    setAdminMessage("Delete error: " + error.message);
   }
-};
-
+}
 </script>
-
 </body>
 </html>
