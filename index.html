@@ -352,5 +352,29 @@ if ("serviceWorker" in navigator) {
   });
 }
 </script>
+  <script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+import { getAuth } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+import { getFirestore } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAkwzanu0FTBUOEEU8WgNmDbsM1pAXkn6g",
+  authDomain: "online-earning-finder.firebaseapp.com",
+  projectId: "online-earning-finder",
+  storageBucket: "online-earning-finder.firebasestorage.app",
+  messagingSenderId: "283272223089",
+  appId: "1:283272223089:web:82a335858da58b6d07bed0",
+  measurementId: "G-9Z3GV072SC"
+};
+
+const app = initializeApp(firebaseConfig);
+
+window.firebaseAuth = getAuth(app);
+window.firebaseDB = getFirestore(app);
+
+console.log("Firebase Connected!");
+  </script>
 </body>
 </html>
