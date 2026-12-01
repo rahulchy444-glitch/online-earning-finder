@@ -1,0 +1,11 @@
+{
+  "name": "Online Earning Finder",
+  "short_name": "Earning Finder",
+  "description": "Find online earning websites",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f1f5f9",
+  "theme_color": "#123456",
+  "orientation": "portrait"
+}
