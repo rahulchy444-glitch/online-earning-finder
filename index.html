@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html>
+<link rel="icon" href="https://www.google.com/favicon.ico">
+<head>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#123456">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Online Earning Finder</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body {
+  font-family: Arial;
+  background: #f1f5f9;
+  margin: 0;
+  padding: 15px;
+}
+h1 { color: #123; text-align: center; }
+.box {
+  background: white;
+  padding: 15px;
+  margin: 12px 0;
+  border-radius: 10px;
+}
+button {
+  background: #075985;
+  color: white;
+  border: 0;
+  padding: 10px;
+  margin: 4px;
+  border-radius: 6px;
+}
+input, textarea, select {
+  width: 95%;
+  padding: 10px;
+  margin: 6px 0;
+  border: 1px solid #aaa;
+  border-radius: 5px;
+}
+.card {
+  background: white;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 9px;
+}
+a { color: blue; }
+</style>
+</head>
+
+<body>
+
+<h1>💰 Online Earning Finder</h1>
+<p style="text-align:center">Online earning websites ki jankari</p>
+
+<div class="box">
+<h3>🔎 Website Search</h3>
+<input id="search" placeholder="Website ka naam search karein"
+oninput="showWebsites()">
+</div>
+
+<div class="box">
+<h3>📂 Categories</h3>
+<div id="categories"></div>
+</div>
+
+<div class="box">
+<h3>🌐 All Websites</h3>
+<div id="websiteList"></div>
+</div>
+
+<div class="box" id="details">
+<h3>Website Details</h3>
+<p>Kisi website par View Details dabayein.</p>
+</div>
+
+<div class="box">
+<h3>📚 Learn How to Work</h3>
+<div id="learning">Website select karne ke baad yahan jankari dekhein.</div>
+</div>
+
+<div class="box">
+<h3>💳 Payment Information</h3>
+<div id="payment">Website select karne ke baad payment information dekhein.</div>
+</div>
+
+<div class="box">
+<div id="adminLogin" class="box">
+  <h2>🔑 Admin Login</h2>
+  <input type="password" id="adminPassword" placeholder="Admin Password">
+  <button onclick="loginAdmin()">Login</button>
+  <p id="loginMessage"></p>
+</div>
+<div id="adminContent" style="display:none;">
+<h2>🔐 Admin Panel</h2>
+<p>Yahan se apni earning website add kar sakte ho.</p>
+
+<input id="newName" placeholder="Website ka naam">
+<select id="newCategory">
+<option>Freelancing</option>
+<option>AI Jobs</option>
+<option>Data Entry</option>
+<option>Content Creation</option>
+<option>Work From Home</option>
+<option>Typing</option>
+<option>Surveys</option>
+<option>Teaching</option>
+</select>
+<input id="newUrl" placeholder="Official website URL">
+<textarea id="newWork" placeholder="Is website par kya kaam hota hai?"></textarea>
+<input id="newSkills" placeholder="Kaun si skills chahiye?">
+<input id="newPayment" placeholder="Payment ki jankari">
+<button onclick="addWebsite()">➕ Add Website</button>
+
+<p id="message"></p>
+</div>
+</div>
+<script>
+
+const defaultWebsites = [
+{name:"Upwork",category:"Freelancing",url:"https://www.upwork.com/",work:"Freelancing projects aur clients ke liye kaam.",skills:"Writing, design, programming",payment:"Payment methods aur fees official rules mein check karein."},
+{name:"Fiverr",category:"Freelancing",url:"https://www.fiverr.com/",work:"Apni services ko gig ke roop mein bechna.",skills:"Design, writing, editing",payment:"Withdrawal rules official website par check karein."},
+{name:"Freelancer",category:"Freelancing",url:"https://www.freelancer.com/",work:"Online projects par bid karke kaam lena.",skills:"Computer aur professional skills",payment:"Payment rules official website par check karein."},
+{name:"Outlier",category:"AI Jobs",url:"https://outlier.ai/",work:"AI training se jude tasks.",skills:"Language aur subject knowledge",payment:"Eligibility aur payment terms check karein."},
+{name:"OneForma",category:"AI Jobs",url:"https://www.oneforma.com/",work:"AI data aur language projects.",skills:"Language aur accuracy",payment:"Project ke payment rules check karein."},
+{name:"Clickworker",category:"Data Entry",url:"https://www.clickworker.com/",work:"Chhote online tasks.",skills:"Reading aur accuracy",payment:"Country ke hisab se payment options check karein."},
+{name:"YouTube",category:"Content Creation",url:"https://www.youtube.com/",work:"Videos banakar audience banana.",skills:"Video creation aur editing",payment:"Monetization eligibility zaroor check karein."},
+{name:"LinkedIn",category:"Work From Home",url:"https://www.linkedin.com/",work:"Remote jobs aur professional networking.",skills:"Communication aur job skills",payment:"Salary employer ke rules par depend karti hai."},
+{name:"Indeed",category:"Work From Home",url:"https://www.indeed.com/",work:"Online jobs search karna.",skills:"Job ke hisab se",payment:"Salary employer se milti hai."},
+{name:"GoTranscript",category:"Typing",url:"https://gotranscript.com/",work:"Audio ko text mein badalna.",skills:"Typing aur language",payment:"Current payment rules check karein."},
+{name:"Scribie",category:"Typing",url:"https://scribie.com/",work:"Audio transcription ka kaam.",skills:"English listening aur typing",payment:"Payment rules official site par check karein."},
+{name:"YouGov",category:"Surveys",url:"https://yougov.com/",work:"Online surveys mein hissa lena.",skills:"Opinion aur basic reading",payment:"Reward aur withdrawal rules check karein."},
+{name:"Preply",category:"Teaching",url:"https://preply.com/",work:"Online tutoring.",skills:"Teaching aur subject knowledge",payment:"Commission aur payment rules check karein."},
+{name:"Superprof",category:"Teaching",url:"https://www.superprof.com/",work:"Students ko padhane ke liye profile banana.",skills:"Teaching aur subject knowledge",payment:"Platform ke current rules check karein."}
+];
+
+let websites;
+
+try {
+  websites = JSON.parse(localStorage.getItem("earningWebsites"));
+  if (!Array.isArray(websites)) websites = null;
+} catch(e) {
+  websites = null;
+}
+
+if (!websites) {
+  websites = defaultWebsites;
+  saveData();
+}
+function loginAdmin() {
+  let password = document.getElementById("adminPassword").value;
+
+  if (password === "1234") {sessionStorage.setItem("adminLoggedIn", "yes");
+    document.getElementById("adminLogin").style.display = "none";
+    document.getElementById("adminContent").style.display = "block";
+    alert("Admin Login Successful!");
+  } else {
+    document.getElementById("loginMessage").innerText = "Wrong Password!";
+  }
+}
+if (sessionStorage.getItem("adminLoggedIn") === "yes") {
+  document.getElementById("adminLogin").style.display = "none";
+  document.getElementById("adminContent").style.display = "block";
+}
+function saveData() {
+  localStorage.setItem("earningWebsites", JSON.stringify(websites));
+}
+
+let selectedCategory = "All";
+
+function safe(text) {
+  return String(text ?? "").replace(/[&<>"']/g, function(c) {
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+
+function showCategories() {
+  let cats = ["All", ...new Set(websites.map(w => w.category))];
+  document.getElementById("categories").innerHTML =
+    cats.map(c =>
+      `<button onclick="filterCategory('${safe(c)}')">${safe(c)}</button>`
+    ).join("");
+}
+
+function filterCategory(category) {
+  selectedCategory = category;
+  showWebsites();
+}
+
+function showWebsites() {
+  let search = document.getElementById("search").value.toLowerCase();
+
+  let filtered = websites.filter(w => {
+    let categoryMatch = selectedCategory === "All" || w.category === selectedCategory;
+    let searchMatch = w.name.toLowerCase().includes(search);
+    return categoryMatch && searchMatch;
+  });
+
+  document.getElementById("websiteList").innerHTML =
+    filtered.map((w, i) => {
+      let index = websites.indexOf(w);
+      return `
+      <div class="card">
+        <h3>${safe(w.name)}</h3>
+        <p>Category: ${safe(w.category)}</p>
+        <button onclick="showDetails(${index})">View Details</button>
+      </div>`;
+    }).join("") || "<p>Koi website nahi mili.</p>";
+}
+function showDetails(i) {
+  let w = websites[i];
+
+  document.getElementById("details").innerHTML = `
+    <h3>${safe(w.name)}</h3>
+    <p><b>Category:</b> ${safe(w.category)}</p>
+    <p><b>Work:</b> ${safe(w.work)}</p>
+    <p><b>Skills:</b> ${safe(w.skills)}</p>
+    <p><b>Payment:</b> ${safe(w.payment)}</p>
+    <p><b>Safety:</b> Job ke naam par kisi ko registration fee na dein.</p>
+    <a href="${safe(w.url)}" target="_blank">Visit Official Website</a>
+    <br><br>
+    <button onclick="editWebsite(${i})">EDIT</button>
+    <button onclick="deleteWebsite(${i})">DELETE</button>
+  `;
+
+  document.getElementById("learning").innerHTML =
+    `<p>${safe(w.name)} par account banayein aur official instructions padhein.</p>`;
+
+  document.getElementById("payment").innerHTML =
+    `<p>${safe(w.payment)}</p>`;
+}
+
+function editWebsite(i) {
+  let w = websites[i];
+
+  let name = prompt("Website ka naam:", w.name);
+  if (name === null) return;
+
+  let url = prompt("Official URL:", w.url);
+  if (url === null) return;
+
+  let work = prompt("Website par kya kaam hota hai?", w.work);
+  if (work === null) return;
+
+  let skills = prompt("Skills:", w.skills);
+  if (skills === null) return;
+
+  let payment = prompt("Payment information:", w.payment);
+  if (payment === null) return;
+
+  name = name.trim();
+  url = url.trim();
+  work = work.trim();
+
+  if (!name || !url || !work) {
+    alert("Naam, URL aur Work khaali nahi ho sakte.");
+    return;
+  }
+
+  try {
+    let parsed = new URL(url);
+    if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
+      throw new Error("Invalid URL");
+    }
+  } catch(e) {
+    alert("Sahi URL daalein.");
+    return;
+  }
+
+  websites[i].name = name;
+  websites[i].url = url;
+  websites[i].work = work;
+  websites[i].skills = skills;
+  websites[i].payment = payment;
+
+  saveData();
+  showCategories();
+  showWebsites();
+  showDetails(i);
+
+  alert("Website successfully update ho gayi!");
+}
+
+function deleteWebsite(i) {
+  let confirmDelete = confirm("Kya aap is website ko delete karna chahte hain?");
+
+  if (confirmDelete) {
+    websites.splice(i, 1);
+    saveData();
+    showCategories();
+    showWebsites();
+
+    document.getElementById("details").innerHTML =
+      "<h3>Website delete ho gayi.</h3>";
+
+    document.getElementById("learning").innerHTML = "";
+    document.getElementById("payment").innerHTML = "";
+
+    alert("Website successfully delete ho gayi!");
+  }
+}
+function addWebsite() {
+  let name = document.getElementById("newName").value.trim();
+  let category = document.getElementById("newCategory").value;
+  let url = document.getElementById("newUrl").value.trim();
+  let work = document.getElementById("newWork").value.trim();
+  let skills = document.getElementById("newSkills").value.trim();
+  let payment = document.getElementById("newPayment").value.trim();
+
+  if (!name || !url || !work) {
+    document.getElementById("message").innerText =
+      "Naam, official URL aur work ki jankari bharna zaroori hai.";
+    return;
+  }
+
+  try {
+    let parsed = new URL(url);
+    if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
+      throw new Error("Invalid URL");
+    }
+  } catch(e) {
+    document.getElementById("message").innerText =
+      "Sahi website URL likhein, jaise https://example.com";
+    return;
+  }
+
+  websites.push({
+    name, category, url, work, skills, payment
+  });
+
+  saveData();
+  showCategories();
+  showWebsites();
+
+  document.getElementById("message").innerText =
+    "✅ Website successfully save ho gayi!";
+
+  document.getElementById("newName").value = "";
+  document.getElementById("newUrl").value = "";
+  document.getElementById("newWork").value = "";
+  document.getElementById("newSkills").value = "";
+  document.getElementById("newPayment").value = "";
+}
+
+showCategories();
+showWebsites();
+
+</script>
+
+</body>
+</html>
